@@ -1,13 +1,19 @@
+'use client'
+
+import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState('organize');
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <main className="flex-1">
 
+        {/* Hero Section */}
         <section className="container mx-auto px-4 py-32">
           <div className="mx-auto max-w-4xl text-center">
             <h1 className="text-black mb-6 text-6xl font-bold">A better way to track your job applications.</h1>
@@ -24,6 +30,29 @@ export default function Home() {
           </div>
         </section>
         
+        {/* Hero Images Section with Tabs */}
+        <section className="border-t bg-white py-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-6xl">
+
+              <div className="flex gap-2 justify-center mb-8">
+                <Button>Organize Applications</Button>
+                <Button>Get Hired</Button>
+                <Button>Manage Boards</Button>
+              </div>
+
+              <div className="relative mx-auto max-w-5xl overflow-hidden rounded-lg border-gray-200 shadow-xl">
+                <Image src='/hero-images/hero1.png' alt="Organize Applications" width={1220} height={800}></Image>
+
+                <Image src='/hero-images/hero2.png' alt="Get Hired" width={1220} height={800}></Image>
+
+                <Image src='/hero-images/hero3.png' alt="Manage Board" width={1220} height={800}></Image>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
   );
