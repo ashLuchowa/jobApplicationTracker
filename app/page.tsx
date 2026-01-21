@@ -36,17 +36,17 @@ export default function Home() {
             <div className="mx-auto max-w-6xl">
 
               <div className="flex gap-2 justify-center mb-8">
-                <Button>Organize Applications</Button>
-                <Button>Get Hired</Button>
-                <Button>Manage Boards</Button>
+                <Button onClick={() => setActiveTab('organize')}>Organize Applications</Button>
+                <Button onClick={() => setActiveTab('hired')}>Get Hired</Button>
+                <Button onClick={() => setActiveTab('boards')}>Manage Boards</Button>
               </div>
 
               <div className="relative mx-auto max-w-5xl overflow-hidden rounded-lg border-gray-200 shadow-xl">
-                <Image src='/hero-images/hero1.png' alt="Organize Applications" width={1220} height={800}></Image>
+                {activeTab === 'organize' && (<Image src='/hero-images/hero1.png' alt="Organize Applications" width={1220} height={800}></Image>)}
 
-                <Image src='/hero-images/hero2.png' alt="Get Hired" width={1220} height={800}></Image>
+                {activeTab === 'hired' && (<Image src='/hero-images/hero2.png' alt="Organize Applications" width={1220} height={800}></Image>)}
 
-                <Image src='/hero-images/hero3.png' alt="Manage Board" width={1220} height={800}></Image>
+                {activeTab === 'boards' && (<Image src='/hero-images/hero3.png' alt="Organize Applications" width={1220} height={800}></Image>)}
               </div>
 
             </div>
